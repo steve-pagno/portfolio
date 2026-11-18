@@ -1,0 +1,38 @@
+services:
+  pocketbase:
+    build: ./pocketbase
+    restart: unless-stopped
+    environment:
+      PB_ADMIN_EMAIL: ${PB_ADMIN_EMAIL:?crie o arquivo .env (cp .env.example .env) e defina PB_ADMIN_EMAIL}
+      PB_ADMIN_PASSWORD: ${PB_ADMIN_PASSWORD:?defina PB_ADMIN_PASSWORD no .env (mínimo 10 caracteres)}
+    volumes:
+      - pb_data:/pb/pb_data
+    ports:
+      - "${ADMIN_PORT:-5556}:8090"   # painel: http://<servidor>:5556/_/
+
+  site:
+    build: ./site
+    restart: unless-stopped
+    environment:
+      PB_URL: http://pocketbase:8090
+      CACHE_SECONDS: ${CACHE_SECONDS:-10}
+    ports:
+      - "${SITE_PORT:-5555}:3000"
+    depends_on:
+      - pocketbase
+
+  # Opcional: publica o site na internet sem abrir portas no roteador.
+  # Ative com: docker compose --profile tunnel up -d
+  cloudflared:
+    image: cloudflare/cloudflared:2025.8.1
+    profiles: ["tunnel"]
+    network_mode: host   # enxerga localhost:5555 e localhost:5556 como o servidor
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    depends_on:
+      - site
+
+volumes:
+  pb_data:

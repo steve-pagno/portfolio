@@ -1,0 +1,360 @@
+<%
+  const foto = file(cfg, 'foto') || 'img/perfil.webp';
+  const cv = file(cfg, 'curriculo') || 'download/Currículo Steve.pdf';
+  const wa = digits(cfg.whatsapp);
+  const waLink = wa ? `https://wa.me/${wa}` : null;
+  const waMsg = waLink && cfg.whatsapp_mensagem ? `${waLink}?text=${encodeURIComponent(cfg.whatsapp_mensagem)}` : waLink;
+  const waFmt = wa.length === 13 ? `(${wa.slice(2, 4)}) ${wa.slice(4, 9)}-${wa.slice(9)}` : cfg.whatsapp;
+  const nome = cfg.nome_completo || 'Steve Thomas';
+  const destaques = String(cfg.hero_destaques || '').split('|').map(s => s.trim()).filter(Boolean);
+  const plain = (html) => String(html || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const descricao = plain(cfg.hero_texto).slice(0, 160);
+  let n = 0;
+%><!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= nome %> · <%= cfg.cargo || 'Desenvolvedor Full-Stack' %></title>
+  <meta name="description" content="<%= descricao %>">
+  <meta name="theme-color" content="#17212B">
+  <meta property="og:title" content="<%= nome %> · Mellonry">
+  <meta property="og:description" content="<%= descricao %>">
+  <meta property="og:image" content="<%= foto %>">
+  <link rel="icon" href="img/mellonry.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="js/script.js" defer></script>
+</head>
+
+<body>
+  <!-- símbolo reutilizável da melancia -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="melon" viewBox="0 0 100 54">
+      <path d="M0 2h100a50 50 0 0 1-100 0Z" fill="#2F8A6B" />
+      <path d="M7 2h86a43 43 0 0 1-86 0Z" fill="#EAE3D3" />
+      <path d="M13 2h74a37 37 0 0 1-74 0Z" fill="#F44240" />
+      <ellipse cx="38" cy="14" rx="3.2" ry="4.4" transform="rotate(35 38 14)" fill="#17212B" />
+      <ellipse cx="62" cy="14" rx="3.2" ry="4.4" transform="rotate(-35 62 14)" fill="#17212B" />
+      <ellipse cx="50" cy="22" rx="3.2" ry="4.6" fill="#17212B" />
+    </symbol>
+  </svg>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#topo" class="brand" aria-label="Início">
+      <svg class="brand-mark"><use href="#melon" /></svg>
+      <span class="brand-text">
+        <strong><%= (cfg.hero_nome || 'steve').toLowerCase() %></strong>
+        <small>@ mellonry</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="nav-links" aria-label="Principal">
+      <a href="#mellon">Sobre</a>
+      <% if (experiencias.length) { %><a href="#trajetoria">Trajetória</a><% } %>
+      <% if (projetos.length) { %><a href="#projetos">Projetos</a><% } %>
+      <% if (categorias.length) { %><a href="#servicos">Serviços</a><% } %>
+      <% if (passos.length) { %><a href="#processo">Processo</a><% } %>
+      <a href="#contato" class="nav-cta">Vamos conversar <span aria-hidden="true">→</span></a>
+    </nav>
+
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="topo">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero-rings" aria-hidden="true"></div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <% if (cfg.disponivel) { %>
+          <p class="eyebrow reveal"><span class="dot-live"></span> Disponível para novos projetos</p>
+          <% } %>
+
+          <h1 class="hero-title">
+            <span class="line"><span class="reveal-up"><%= cfg.hero_saudacao %></span></span>
+            <span class="line"><span class="reveal-up d1">o <em><%= cfg.hero_nome %></em>.</span></span>
+          </h1>
+
+          <div class="hero-lede reveal d2"><%- cfg.hero_texto %></div>
+
+          <div class="hero-actions reveal d3">
+            <a href="#contato" class="btn btn-red">Fale, amigo, e entre <span aria-hidden="true">→</span></a>
+            <% if (projetos.length) { %><a href="#projetos" class="btn btn-ghost">Ver projetos</a><% } %>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal d2">
+          <div class="slice">
+            <div class="slice-rind"></div>
+            <div class="slice-flesh">
+              <img src="<%= foto %>" alt="Foto de <%= nome %>" width="859" height="859">
+            </div>
+          </div>
+
+          <div class="badge" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <defs>
+                <path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+              </defs>
+              <text>
+                <textPath href="#circ">mellon · amigo · fale, amigo, e entre · </textPath>
+              </text>
+            </svg>
+            <svg class="badge-melon"><use href="#melon" /></svg>
+          </div>
+
+          <div class="hero-tag">
+            <span><%= nome %></span>
+            <small><%= cfg.cargo %></small>
+          </div>
+        </div>
+      </div>
+
+      <% if (destaques.length) { %>
+      <div class="hero-foot">
+        <% destaques.forEach(d => { %><span><%= d %></span><% }) %>
+      </div>
+      <% } %>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Sites</span><i></i><span>Sistemas web</span><i></i><span>Software sob medida</span><i></i><span class="serif">mellon = amigo</span><i></i>
+        <span>Sites</span><i></i><span>Sistemas web</span><i></i><span>Software sob medida</span><i></i><span class="serif">mellon = amigo</span><i></i>
+      </div>
+    </div>
+
+    <!-- ============ SOBRE / MELLON ============ -->
+    <section class="section cream" id="mellon">
+      <div class="wrap">
+        <p class="kicker"><%= pad(++n) %> — Uma palavra, um propósito</p>
+
+        <div class="mellon-head">
+          <h2 class="mellon-word reveal">mellon</h2>
+          <div class="mellon-def reveal d1">
+            <span class="rule"></span>
+            <span class="caps">substantivo · língua élfica</span>
+            <p>significa <strong>amigo</strong>.</p>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-col reveal">
+            <h3>Um pouco sobre mim</h3>
+            <%- cfg.sobre_mim %>
+          </div>
+          <div class="about-col reveal d1">
+            <h3>E por que Mellonry?</h3>
+            <%- cfg.sobre_mellonry %>
+          </div>
+        </div>
+
+        <% if (pilares.length) { %>
+        <ul class="pillars">
+          <% pilares.forEach((p, i) => { %>
+          <li class="reveal d<%= Math.min(i, 4) %>"><b><%= p.titulo %></b><span><%= p.descricao %></span></li>
+          <% }) %>
+        </ul>
+        <% } %>
+      </div>
+    </section>
+
+    <!-- ============ TRAJETÓRIA ============ -->
+    <% if (experiencias.length) { %>
+    <section class="section dark" id="trajetoria">
+      <div class="wrap">
+        <p class="kicker"><%= pad(++n) %> — Trajetória</p>
+        <h2 class="title"><%- fmt(cfg.trajetoria_titulo) %></h2>
+
+        <ol class="timeline">
+          <% experiencias.forEach(e => { %>
+          <li class="tl-item reveal<%= e.destaque ? ' is-now' : '' %>">
+            <span class="tl-when"><%= e.periodo %></span>
+            <div class="tl-body">
+              <h3><%= e.titulo %> <% if (e.cargo) { %><small><%= e.cargo %></small><% } %></h3>
+              <% if (e.descricao) { %><p><%= e.descricao %></p><% } %>
+              <% const t = tags(e.tags); if (t.length) { %>
+              <ul class="tags"><% t.forEach(tag => { %><li><%= tag %></li><% }) %></ul>
+              <% } %>
+            </div>
+          </li>
+          <% }) %>
+        </ol>
+
+        <a href="<%= cv %>" class="btn btn-line" download="curriculo-steve.pdf">
+          <i class="fa-solid fa-arrow-down"></i> Baixar currículo completo
+        </a>
+      </div>
+    </section>
+    <% } %>
+
+    <!-- ============ PROJETOS ============ -->
+    <% if (projetos.length) { %>
+    <section class="section cream" id="projetos">
+      <div class="wrap">
+        <p class="kicker"><%= pad(++n) %> — Projetos</p>
+        <h2 class="title"><%- fmt(cfg.projetos_titulo) %></h2>
+
+        <div class="projects">
+          <% projetos.forEach((p, i) => {
+               const emBreve = p.status === 'em breve' || !p.link; %>
+          <<%= emBreve ? 'div' : 'a' %> class="project reveal<%= emBreve ? ' is-soon' : '' %>"<% if (!emBreve) { %> href="<%= p.link %>" target="_blank" rel="noopener"<% } %>>
+            <span class="p-num"><%= pad(i + 1) %></span>
+            <div class="p-main">
+              <h3><%= p.titulo %></h3>
+              <% if (p.descricao) { %><p><%= p.descricao %></p><% } %>
+            </div>
+            <ul class="p-tags"><% tags(p.tags).forEach(tag => { %><li><%= tag %></li><% }) %></ul>
+            <% if (emBreve) { %><span class="p-soon">Em breve</span><% } else { %><span class="p-go" aria-hidden="true">↗</span><% } %>
+          </<%= emBreve ? 'div' : 'a' %>>
+          <% }) %>
+
+          <a class="project project-next reveal" href="#contato">
+            <span class="p-num"><%= pad(projetos.length + 1) %></span>
+            <div class="p-main">
+              <h3>O seu projeto?</h3>
+              <p>O próximo case pode ser o seu. Me conta o que você precisa.</p>
+            </div>
+            <span class="p-go" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <% } %>
+
+    <!-- ============ SERVIÇOS ============ -->
+    <% if (categorias.length) { %>
+    <section class="section dark" id="servicos">
+      <div class="wrap">
+        <p class="kicker"><%= pad(++n) %> — Mellonry · Catálogo de soluções</p>
+        <div class="split-head">
+          <h2 class="title"><%- fmt(cfg.servicos_titulo) %></h2>
+          <% if (cfg.servicos_subtitulo) { %><p class="muted"><%= cfg.servicos_subtitulo %></p><% } %>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Categorias de serviço">
+          <% categorias.forEach((c, ci) => { %>
+          <button role="tab" class="tab<%= ci === 0 ? ' is-active' : '' %>" aria-selected="<%= ci === 0 %>" aria-controls="tab-<%= c.id %>" id="t-<%= c.id %>"<% if (ci) { %> tabindex="-1"<% } %>><span><%= pad(ci + 1) %></span> <%= c.nome %></button>
+          <% }) %>
+        </div>
+
+        <% categorias.forEach((c, ci) => { %>
+        <div class="panel<%= ci === 0 ? ' is-active' : '' %>" role="tabpanel" id="tab-<%= c.id %>" aria-labelledby="t-<%= c.id %>"<% if (ci) { %> hidden<% } %>>
+          <% if (c.introducao) { %><p class="panel-intro"><%= c.introducao %></p><% } %>
+          <div class="cards">
+            <% c.servicos.forEach((s, si) => { %>
+            <article class="card">
+              <span class="c-id"><%= ci + 1 %>.<%= si + 1 %></span>
+              <h3><%= s.titulo %></h3>
+              <% if (s.descricao) { %><p><%= s.descricao %></p><% } %>
+              <%- s.itens %>
+            </article>
+            <% }) %>
+          </div>
+        </div>
+        <% }) %>
+
+        <a href="#contato" class="banner">
+          <span>Não encontrou o que precisa?<br><strong>Se dá para imaginar, dá para construir.</strong></span>
+          <span class="banner-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+    <% } %>
+
+    <!-- ============ PROCESSO ============ -->
+    <% if (passos.length) { %>
+    <section class="section cream" id="processo">
+      <div class="wrap">
+        <p class="kicker"><%= pad(++n) %> — Como trabalho</p>
+        <h2 class="title"><%- fmt(cfg.processo_titulo) %></h2>
+        <% if (cfg.processo_texto) { %><p class="lede"><%= cfg.processo_texto %></p><% } %>
+
+        <ol class="steps">
+          <% passos.forEach((p, i) => { %>
+          <li class="reveal d<%= Math.min(i, 4) %>"><span class="s-n"><%= pad(i + 1) %></span><h3><%= p.titulo %></h3><p><%= p.descricao %></p></li>
+          <% }) %>
+        </ol>
+
+        <% if (cfg.citacao) { %>
+        <blockquote class="quote reveal">
+          <span aria-hidden="true">“</span><%= cfg.citacao %>
+        </blockquote>
+        <% } %>
+      </div>
+    </section>
+    <% } %>
+
+    <!-- ============ STACK ============ -->
+    <% if (stack.length) {
+         const chips = stack.map(t => {
+           const icon = file(t, 'icone') || t.icone_url;
+           return `<li>${icon ? `<img src="${esc(icon)}" alt="" loading="lazy">` : ''}${esc(t.nome)}</li>`;
+         }).join(''); %>
+    <section class="section dark" id="stack">
+      <div class="wrap">
+        <p class="kicker"><%= pad(++n) %> — Ferramentas</p>
+        <h2 class="title"><%- fmt(cfg.stack_titulo) %></h2>
+        <div class="stack-marquee">
+          <div class="stack-track">
+            <ul class="stack"><%- chips %></ul>
+            <ul class="stack" aria-hidden="true"><%- chips %></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <% } %>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="contact" id="contato">
+      <div class="wrap">
+        <div class="contact-top">
+          <p class="caps">O próximo projeto pode ser o seu</p>
+          <h2>Fale, <em>amigo</em>,<br>e entre.</h2>
+          <% if (cfg.contato_texto) { %><p class="contact-lede"><%= cfg.contato_texto %></p><% } %>
+          <% if (waMsg) { %>
+          <a class="btn btn-dark" href="<%= waMsg %>" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp
+          </a>
+          <% } %>
+        </div>
+
+        <div class="contact-grid">
+          <% if (waLink) { %><a href="<%= waLink %>" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span><small>WhatsApp</small><%= waFmt %></span></a><% } %>
+          <% if (cfg.email) { %><a href="mailto:<%= cfg.email %>"><i class="fa-regular fa-envelope"></i><span><small>E-mail</small><%= cfg.email %></span></a><% } %>
+          <% if (cfg.instagram) { %><a href="https://instagram.com/<%= cfg.instagram.replace(/^@/, '') %>" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i><span><small>Instagram</small>@<%= cfg.instagram.replace(/^@/, '') %></span></a><% } %>
+          <% if (cfg.linkedin) { %><a href="https://www.linkedin.com/in/<%= cfg.linkedin %>" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i><span><small>LinkedIn</small>/in/<%= cfg.linkedin %></span></a><% } %>
+          <% if (cfg.github) { %><a href="https://github.com/<%= cfg.github %>" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i><span><small>GitHub</small><%= cfg.github %></span></a><% } %>
+          <a href="<%= cv %>" download="curriculo-steve.pdf"><i class="fa-solid fa-file-arrow-down"></i><span><small>Currículo</small>Baixar PDF</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <div class="footer-brand">
+        <svg><use href="#melon" /></svg>
+        <span><strong>MELLONRY</strong><small>Software Development</small></span>
+      </div>
+      <p class="serif">mellon · amigo</p>
+      <p class="footer-copy">© <%= year() %> <%= nome %></p>
+    </div>
+  </footer>
+</body>
+
+</html>

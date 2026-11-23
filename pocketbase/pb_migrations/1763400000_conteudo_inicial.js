@@ -134,7 +134,7 @@ migrate((app) => {
     citacao: "Um bom sistema não se impõe à sua rotina. Ele se encaixa nela.",
     stack_titulo: "Minha *stack*.",
     contato_texto: "Conte o que você precisa. Em até 2 dias úteis você recebe uma proposta sob medida — sem compromisso.",
-    whatsapp: "5549991181131",
+    whatsapp: "554884289855",
     whatsapp_mensagem: "Olá, Steve! Vim pelo site e quero conversar sobre um projeto.",
     email: "contato@steve.dev.br",
     instagram: "mellon.ry",

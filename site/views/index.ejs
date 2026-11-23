@@ -4,7 +4,7 @@
   const wa = digits(cfg.whatsapp);
   const waLink = wa ? `https://wa.me/${wa}` : null;
   const waMsg = waLink && cfg.whatsapp_mensagem ? `${waLink}?text=${encodeURIComponent(cfg.whatsapp_mensagem)}` : waLink;
-  const waFmt = wa.length === 13 ? `(${wa.slice(2, 4)}) ${wa.slice(4, 9)}-${wa.slice(9)}` : cfg.whatsapp;
+  const waFmt = /^55\d{10,11}$/.test(wa) ? `(${wa.slice(2, 4)}) ${wa.slice(4, -4)}-${wa.slice(-4)}` : cfg.whatsapp;
   const nome = cfg.nome_completo || 'Steve Thomas';
   const destaques = String(cfg.hero_destaques || '').split('|').map(s => s.trim()).filter(Boolean);
   const plain = (html) => String(html || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -116,10 +116,6 @@
             <svg class="badge-melon"><use href="#melon" /></svg>
           </div>
 
-          <div class="hero-tag">
-            <span><%= nome %></span>
-            <small><%= cfg.cargo %></small>
-          </div>
         </div>
       </div>
 
